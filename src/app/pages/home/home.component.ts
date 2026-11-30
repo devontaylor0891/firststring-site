@@ -5,6 +5,7 @@ import { HowItWorksSectionComponent } from './components/how-it-works-section.co
 import { StringSystemSectionComponent } from './components/string-system-section.component';
 import { ComparisonSectionComponent } from './components/comparison-section.component';
 import { PullQuoteComponent } from './components/pull-quote.component';
+import { TestimonialsSectionComponent } from './components/testimonials-section.component';
 import { EarlyAccessSectionComponent } from './components/early-access-section.component';
 
 @Component({
@@ -17,6 +18,7 @@ import { EarlyAccessSectionComponent } from './components/early-access-section.c
     StringSystemSectionComponent,
     ComparisonSectionComponent,
     PullQuoteComponent,
+    TestimonialsSectionComponent,
     EarlyAccessSectionComponent,
   ],
   templateUrl: './home.component.html',

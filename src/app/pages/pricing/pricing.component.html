@@ -26,6 +26,15 @@
           <li>Automated messaging</li>
           <li>Calendar integration</li>
         </ul>
+        <app-testimonial
+          class="pricing-card__testimonial"
+          variant="inset"
+          [quote]="testimonial.quote"
+          [name]="testimonial.name"
+          [team]="testimonial.team"
+          [label]="testimonial.label"
+          [imageUrl]="testimonial.imageUrl"
+        />
         <app-store-badges class="pricing-card__cta" />
       </div>
     </div>

@@ -1,0 +1,22 @@
+<figure class="testimonial" [class.testimonial--inset]="variant() === 'inset'">
+  <span class="testimonial__mark" aria-hidden="true">&ldquo;</span>
+
+  <blockquote class="testimonial__quote">
+    <p>{{ quote() }}</p>
+  </blockquote>
+
+  <figcaption class="testimonial__caption">
+    @if (imageUrl(); as src) {
+      <img class="testimonial__avatar" [src]="src" alt="" width="48" height="48" loading="lazy" />
+    }
+    <span class="testimonial__who">
+      <strong class="testimonial__name">{{ name() }}</strong>
+      <span class="testimonial__sep" aria-hidden="true">·</span>
+      <span class="visually-hidden">, </span>
+      <span class="testimonial__team">{{ team() }}</span>
+    </span>
+    @if (label(); as text) {
+      <span class="badge testimonial__label">{{ text }}</span>
+    }
+  </figcaption>
+</figure>

@@ -1,0 +1,18 @@
+// Light band between the navy pull quote and the navy early-access CTA, so the card stands out.
+.testimonials {
+  background: var(--surface);
+
+  // One card sits centred. Add more testimonials and they wrap into a row; swap this flex
+  // container for a scroll-snap track to make it a carousel.
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  &__item {
+    flex: 1 1 320px;
+    max-width: 720px;
+  }
+}

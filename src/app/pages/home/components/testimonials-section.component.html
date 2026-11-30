@@ -1,0 +1,14 @@
+<section class="testimonials section" aria-label="What captains are saying">
+  <div class="container testimonials__list">
+    @for (t of testimonials; track t.name + t.team) {
+      <app-testimonial
+        class="testimonials__item"
+        [quote]="t.quote"
+        [name]="t.name"
+        [team]="t.team"
+        [label]="t.label"
+        [imageUrl]="t.imageUrl"
+      />
+    }
+  </div>
+</section>
