@@ -1,0 +1,109 @@
+<div class="page-header">
+  <h1>Games</h1>
+  <p class="page-sub">
+    {{ total() | number }} {{ total() === 1 ? 'game' : 'games' }}
+    @if (teamName(); as name) {
+      for <strong>{{ name }}</strong> · <a class="clear-link" routerLink="/admin/games">Show all teams</a>
+    }
+  </p>
+</div>
+
+<div class="toolbar">
+  <input
+    class="search-input"
+    type="search"
+    placeholder="Search team, opponent or venue…"
+    [ngModel]="search()"
+    (ngModelChange)="setSearch($event)"
+  />
+  <select aria-label="Team" [ngModel]="teamId()" (ngModelChange)="selectTeam($event)">
+    <option value="">All teams</option>
+    @for (t of teams(); track t.id) {
+      <option [value]="t.id">{{ t.name }}</option>
+    }
+  </select>
+  <select aria-label="Status" [ngModel]="status()" (ngModelChange)="setStatus($event)">
+    <option value="">All statuses</option>
+    <option value="scheduled">Scheduled</option>
+    <option value="completed">Completed</option>
+    <option value="cancelled">Cancelled</option>
+  </select>
+  <select aria-label="Order" [ngModel]="order()" (ngModelChange)="setOrder($event)">
+    <option value="asc">Oldest first</option>
+    <option value="desc">Newest first</option>
+  </select>
+</div>
+
+@if (loading()) {
+  <div class="loading-state">Loading games…</div>
+} @else if (error()) {
+  <div class="error-state">{{ error() }}</div>
+} @else {
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Team</th>
+          <th>Opponent</th>
+          <th>Home / Away</th>
+          <th>Venue</th>
+          <th>Status</th>
+          <th>Score</th>
+          <th>Confirmed</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (g of rows(); track g.id) {
+          <tr [class.is-past]="g.isPast">
+            <td class="cell-date">
+              @if (g.date) {
+                <div class="game-day">{{ g.date | date:'EEE, MMM d, y' }}</div>
+                <div class="game-time">{{ g.date | date:'h:mm a' }}</div>
+              } @else {
+                —
+              }
+            </td>
+            <td class="cell-team">
+              @if (teamId()) {
+                {{ g.teamName }}
+              } @else {
+                <a class="team-link" routerLink="/admin/games" [queryParams]="{ team: g.teamId }"
+                   [title]="'Show only ' + g.teamName + ' games'">{{ g.teamName }}</a>
+              }
+            </td>
+            <td>{{ g.opponent || '—' }}</td>
+            <td class="cell-home-away">{{ g.homeAway || '—' }}</td>
+            <td>{{ g.venue || '—' }}</td>
+            <td>
+              <span class="badge"
+                [class.badge-scheduled]="g.status === 'scheduled'"
+                [class.badge-active]="g.status === 'completed'"
+                [class.badge-inactive]="g.status === 'cancelled'"
+                [class.badge-neutral]="g.status !== 'scheduled' && g.status !== 'completed' && g.status !== 'cancelled'"
+              >{{ g.status || 'unknown' }}</span>
+            </td>
+            <td class="cell-score">
+              @if (g.ourScore !== null && g.theirScore !== null) {
+                {{ g.ourScore }}–{{ g.theirScore }}
+              } @else {
+                —
+              }
+            </td>
+            <td class="cell-center">{{ g.confirmedCount ?? '—' }}</td>
+          </tr>
+        }
+        @if (rows().length === 0) {
+          <tr><td colspan="8" class="empty-row">No games found</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pagination">
+    <span class="pagination-info">{{ rangeStart() }}–{{ rangeEnd() }} of {{ total() | number }}</span>
+    <button class="btn-page" [disabled]="page() === 1" (click)="prevPage()">← Prev</button>
+    <span class="page-indicator">{{ page() }} / {{ totalPages() }}</span>
+    <button class="btn-page" [disabled]="page() >= totalPages()" (click)="nextPage()">Next →</button>
+  </div>
+}

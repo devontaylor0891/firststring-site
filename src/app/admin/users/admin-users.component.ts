@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AdminApiService, UserRow } from '../services/admin-api.service';
@@ -17,6 +17,9 @@ export class AdminUsersComponent implements OnInit {
   total = signal(0);
   loading = signal(true);
   error = signal<string | null>(null);
+  hasSplitNames = computed(() => this.users().some(u => u.nameFromFull));
+
+  readonly splitHint = 'Split from full name: no current first/last name saved on this account';
 
   search = '';
   page = 1;

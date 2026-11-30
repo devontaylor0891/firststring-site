@@ -28,9 +28,37 @@ export interface UserRow {
   id: string;
   email: string;
   name: string;
+  firstName: string;
+  lastName: string;
+  /** True when firstName/lastName were split from fullName rather than read from the account. */
+  nameFromFull: boolean;
+  /** Formatted for display, e.g. "(306) 555-1234". */
+  phone: string;
+  /** As stored: digits only. */
+  phoneDigits: string;
   createdAt: string;
   lastLogin: string | null;
   teams: TeamMembership[];
+}
+
+export interface GameRow {
+  id: string;
+  teamId: string;
+  teamName: string;
+  opponent: string;
+  date: Date | null;
+  isPast: boolean;
+  venue: string;
+  homeAway: string;
+  status: string;
+  ourScore: number | null;
+  theirScore: number | null;
+  confirmedCount: number | null;
+}
+
+export interface TeamOption {
+  id: string;
+  name: string;
 }
 
 export interface TeamRow {
@@ -108,17 +136,63 @@ function matchesSearch(search: string, ...fields: (string | null | undefined)[])
   return fields.some(f => f?.toLowerCase().includes(term));
 }
 
+function str(val: unknown): string {
+  return typeof val === 'string' ? val.trim() : '';
+}
+
+function num(val: unknown): number | null {
+  return typeof val === 'number' && Number.isFinite(val) ? val : null;
+}
+
+// The app writes fullName, not displayName or name. Those are kept as
+// fallbacks for documents that predate it.
 function userName(d: Record<string, unknown>): string {
-  return (d['displayName'] as string)
-    || (d['name'] as string)
-    || (d['email'] as string)
-    || '';
+  return str(d['fullName'])
+    || str(d['displayName'])
+    || str(d['name'])
+    || str(d['email']);
+}
+
+/**
+ * First and last name for the admin list.
+ *
+ * The app writes firstName/lastName only at email sign-up and never again:
+ * Complete Profile (Google and Apple accounts) and Edit Profile both write
+ * fullName alone. So the stored pair is missing for social sign-ins and stale
+ * after any rename. It's used only while it still spells fullName; otherwise
+ * fullName is split at its first space, and flagged so the page can say so.
+ */
+function splitName(d: Record<string, unknown>): { firstName: string; lastName: string; nameFromFull: boolean } {
+  const squash = (s: string) => s.replace(/\s+/g, ' ').trim();
+  const full = squash(str(d['fullName']));
+  const first = squash(str(d['firstName']));
+  const last = squash(str(d['lastName']));
+
+  if ((first || last) && (!full || squash(`${first} ${last}`) === full)) {
+    return { firstName: first, lastName: last, nameFromFull: false };
+  }
+  if (!full) return { firstName: '', lastName: '', nameFromFull: false };
+
+  const [head, ...rest] = full.split(' ');
+  return { firstName: head, lastName: rest.join(' '), nameFromFull: true };
+}
+
+// Stored digits-only (the Firestore rules enforce it). Ten digits, or eleven
+// with a leading 1, are North American and get the usual punctuation; anything
+// else is shown as stored rather than guessed at.
+function formatPhone(digits: string): string {
+  const d = digits.replace(/\D/g, '');
+  if (d.length === 10) return `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
+  if (d.length === 11 && d.startsWith('1')) return `+1 (${d.slice(1, 4)}) ${d.slice(4, 7)}-${d.slice(7)}`;
+  return d;
 }
 
 // ── Base data loader ─────────────────────────────────────────────────────────
 
+type BaseUser = Omit<UserRow, 'teams'>;
+
 interface BaseData {
-  userMap: Map<string, { id: string; email: string; name: string; createdAt: string; lastLogin: string | null }>;
+  userMap: Map<string, BaseUser>;
   teamMap: Map<string, { id: string; name: string; managerUid: string; sport: string; createdAt: string }>;
   membersByUser: Map<string, TeamMembership[]>;
   memberCountByTeam: Map<string, number>;
@@ -131,13 +205,17 @@ async function loadBaseData(): Promise<BaseData> {
     getDocs(collectionGroup(db, 'members')),
   ]);
 
-  const userMap = new Map<string, { id: string; email: string; name: string; createdAt: string; lastLogin: string | null }>();
+  const userMap = new Map<string, BaseUser>();
   usersSnap.forEach(doc => {
     const d = doc.data();
+    const phoneDigits = str(d['phone']).replace(/\D/g, '');
     userMap.set(doc.id, {
       id: doc.id,
-      email:     (d['email']     as string) ?? '',
+      email:     str(d['email']),
       name:      userName(d),
+      ...splitName(d),
+      phone:     formatPhone(phoneDigits),
+      phoneDigits,
       createdAt: toDate(d['createdAt']) ?? '',
       lastLogin: toDate(d['lastLogin'] ?? d['lastSignIn'] ?? d['lastLogin']),
     });
@@ -278,7 +356,13 @@ export class AdminApiService {
       teams: membersByUser.get(u.id) ?? [],
     }));
 
-    if (search) users = users.filter(u => matchesSearch(search, u.name, u.email));
+    if (search) {
+      // Phones are stored as digits, so "(306) 555" should still find them.
+      const digits = search.replace(/\D/g, '');
+      users = users.filter(u =>
+        matchesSearch(search, u.name, u.email, u.firstName, u.lastName)
+        || (digits.length >= 3 && u.phoneDigits.includes(digits)));
+    }
 
     users.sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? ''));
 
@@ -320,6 +404,56 @@ export class AdminApiService {
     const total = teams.length;
     teams = teams.slice((page - 1) * pageSize, page * pageSize);
     return { teams, total, page, limit: pageSize };
+  }
+
+  // ── Games ──────────────────────────────────────────────────────────────────
+
+  /**
+   * Every game, unsorted, plus the teams to filter them by. Filtering, sorting
+   * and paging happen in the page: the whole collection is read once per visit
+   * instead of again on every keystroke.
+   */
+  getGames(): Observable<{ games: GameRow[]; teams: TeamOption[] }> {
+    return from(this._loadGames());
+  }
+
+  private async _loadGames(): Promise<{ games: GameRow[]; teams: TeamOption[] }> {
+    const [gamesSnap, teamsSnap] = await Promise.all([
+      getDocs(collection(db, 'games')),
+      getDocs(collection(db, 'teams')),
+    ]);
+
+    const teamNames = new Map<string, string>();
+    teamsSnap.forEach(doc => teamNames.set(doc.id, str(doc.data()['name']) || '(Unnamed Team)'));
+
+    const now = Date.now();
+    const games: GameRow[] = gamesSnap.docs.map(doc => {
+      const d = doc.data();
+      const teamId = str(d['teamId']);
+      const date = d['date'] instanceof Timestamp ? d['date'].toDate() : null;
+      return {
+        id:             doc.id,
+        teamId,
+        teamName:       teamNames.get(teamId) ?? '(Deleted team)',
+        opponent:       str(d['opponent']),
+        date,
+        isPast:         date !== null && date.getTime() < now,
+        venue:          str(d['venue']),
+        homeAway:       str(d['homeAway']),
+        status:         str(d['status']),
+        ourScore:       num(d['ourScore']),
+        theirScore:     num(d['theirScore']),
+        confirmedCount: num(d['confirmedYesCount']),
+      };
+    });
+
+    // A game can outlive its team document, and it should still be filterable.
+    const options = new Map(teamNames);
+    games.forEach(g => { if (g.teamId && !options.has(g.teamId)) options.set(g.teamId, `(Deleted team) ${g.teamId}`); });
+    const teams = Array.from(options, ([id, name]) => ({ id, name }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+
+    return { games, teams };
   }
 
   // ── Payments ───────────────────────────────────────────────────────────────

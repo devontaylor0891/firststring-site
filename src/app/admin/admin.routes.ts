@@ -25,6 +25,10 @@ export const ADMIN_ROUTES: Routes = [
         loadComponent: () => import('./teams/admin-teams.component').then(m => m.AdminTeamsComponent),
       },
       {
+        path: 'games',
+        loadComponent: () => import('./games/admin-games.component').then(m => m.AdminGamesComponent),
+      },
+      {
         path: 'payments',
         loadComponent: () => import('./payments/admin-payments.component').then(m => m.AdminPaymentsComponent),
       },

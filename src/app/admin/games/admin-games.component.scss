@@ -1,0 +1,36 @@
+@use '../admin-shared' as *;
+
+.badge.badge-scheduled { background: #dbeafe; color: #1d4ed8; }
+
+.cell-date {
+  .game-day { color: var(--text-main); font-weight: 600; }
+  .game-time { font-size: 0.75rem; margin-top: 1px; }
+}
+
+// Games already played read quieter than the ones still to come.
+.data-table tbody tr.is-past td,
+.data-table tbody tr.is-past .game-day {
+  color: var(--text-sub);
+}
+
+.cell-team { white-space: nowrap; }
+
+.team-link {
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover { text-decoration: underline; }
+}
+
+.cell-home-away { text-transform: capitalize; }
+
+.cell-score {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.clear-link {
+  color: var(--navy);
+  font-weight: 600;
+}

@@ -1,1 +1,8 @@
 @use '../admin-shared' as *;
+
+.cell-actions { text-align: right; }
+
+a.btn-row {
+  display: inline-block;
+  text-decoration: none;
+}
