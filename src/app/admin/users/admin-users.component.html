@@ -29,17 +29,49 @@
           <th>Teams &amp; Role</th>
           <th>Joined</th>
           <th>Last Login</th>
+          <th></th>
         </tr>
       </thead>
       <tbody>
         @for (user of users(); track user.id) {
-          <tr>
-            <td class="cell-person" [class.from-full]="user.nameFromFull" [attr.title]="user.nameFromFull ? splitHint : null">
-              {{ user.firstName || '—' }}
-            </td>
-            <td class="cell-person" [class.from-full]="user.nameFromFull" [attr.title]="user.nameFromFull ? splitHint : null">
-              {{ user.lastName || '—' }}
-            </td>
+          @let editing = editingId() === user.id;
+          <tr [class.row-editing]="editing">
+            @if (editing) {
+              <td class="cell-edit">
+                <input
+                  class="name-input"
+                  type="text"
+                  [id]="'edit-first-' + user.id"
+                  [(ngModel)]="editFirst"
+                  [disabled]="saving()"
+                  aria-label="First name"
+                  placeholder="First"
+                  autocomplete="off"
+                  (keydown.enter)="saveEdit(user)"
+                  (keydown.escape)="cancelEdit()"
+                />
+              </td>
+              <td class="cell-edit">
+                <input
+                  class="name-input"
+                  type="text"
+                  [(ngModel)]="editLast"
+                  [disabled]="saving()"
+                  aria-label="Last name"
+                  placeholder="Last"
+                  autocomplete="off"
+                  (keydown.enter)="saveEdit(user)"
+                  (keydown.escape)="cancelEdit()"
+                />
+              </td>
+            } @else {
+              <td class="cell-person" [class.from-full]="user.nameFromFull" [attr.title]="user.nameFromFull ? splitHint : null">
+                {{ user.firstName || '—' }}
+              </td>
+              <td class="cell-person" [class.from-full]="user.nameFromFull" [attr.title]="user.nameFromFull ? splitHint : null">
+                {{ user.lastName || '—' }}
+              </td>
+            }
             <td class="cell-email">{{ user.email || '—' }}</td>
             <td class="cell-phone">
               @if (user.phoneDigits) {
@@ -62,17 +94,42 @@
             </td>
             <td class="cell-date">{{ user.createdAt ? (user.createdAt | date:'MMM d, y') : '—' }}</td>
             <td class="cell-date">{{ user.lastLogin ? (user.lastLogin | date:'MMM d, y') : '—' }}</td>
+            <td class="cell-actions">
+              @if (editing) {
+                <button type="button" class="btn-row btn-save" [disabled]="saving()" (click)="saveEdit(user)">
+                  {{ saving() ? 'Saving…' : 'Save' }}
+                </button>
+                <button type="button" class="btn-row" [disabled]="saving()" (click)="cancelEdit()">Cancel</button>
+              } @else {
+                <button type="button" class="btn-row" [disabled]="editingId() !== null" (click)="startEdit(user)">Edit name</button>
+              }
+            </td>
           </tr>
+          @if (editing) {
+            @if (editError(); as e) {
+              <tr class="edit-note-row">
+                <td colspan="8"><p class="edit-error" role="alert">{{ e }}</p></td>
+              </tr>
+            } @else if (fullNameChange(user); as next) {
+              <tr class="edit-note-row">
+                <td colspan="8">
+                  <p class="edit-note">
+                    Full name changes from “{{ user.name }}” to “{{ next }}”. Team rosters keep the name they show now.
+                  </p>
+                </td>
+              </tr>
+            }
+          }
         }
         @if (users().length === 0) {
-          <tr><td colspan="7" class="empty-row">No users found</td></tr>
+          <tr><td colspan="8" class="empty-row">No users found</td></tr>
         }
       </tbody>
     </table>
   </div>
 
   @if (hasSplitNames()) {
-    <p class="table-note"><span class="from-full">Grey italic names</span> were split from the account's full name. The app saves first and last separately only at email sign-up, so Google and Apple accounts and renamed users have no current pair on file.</p>
+    <p class="table-note"><span class="from-full">Grey italic names</span> were split from the account's full name, because no matching first and last name is saved. Google and Apple accounts, and anyone who renamed themselves, had none saved before app 2.14. Use Edit name to save the right split.</p>
   }
 
   <div class="pagination">

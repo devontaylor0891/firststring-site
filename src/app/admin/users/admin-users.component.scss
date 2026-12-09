@@ -29,6 +29,76 @@
 
 .no-value { color: var(--text-sub); }
 
+// ── Edit name ────────────────────────────────────────────────────────────────
+
+.cell-actions {
+  text-align: right;
+  white-space: nowrap;
+
+  .btn-row + .btn-row { margin-left: 0.4rem; }
+}
+
+.btn-row:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+
+  &:hover { border-color: #d1d5db; background: white; }
+}
+
+.btn-save:not(:disabled) {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--white);
+
+  &:hover { background: #142456; }
+}
+
+.data-table tbody tr.row-editing,
+.data-table tbody tr.edit-note-row {
+  background: #f8f9ff;
+}
+
+// The editing row has no bottom border, so its note reads as part of it.
+.data-table tbody tr.row-editing:has(+ .edit-note-row) { border-bottom: none; }
+
+.cell-edit {
+  padding-top: 0.4rem !important;
+  padding-bottom: 0.4rem !important;
+}
+
+.name-input {
+  width: 100%;
+  min-width: 7rem;
+  padding: 0.35rem 0.55rem;
+  border: 1.5px solid #d1d5db;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text-main);
+  background: white;
+
+  &:focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(27, 47, 110, 0.08);
+  }
+}
+
+.edit-note-row td {
+  padding-top: 0 !important;
+  padding-bottom: 0.6rem !important;
+}
+
+.edit-note,
+.edit-error {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.edit-note { color: var(--text-sub); }
+.edit-error { color: #b91c1c; }
+
 .table-note {
   font-size: 0.78rem;
   color: var(--text-sub);

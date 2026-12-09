@@ -2,6 +2,9 @@ import { Injectable } from '@angular/core';
 import {
   collection,
   collectionGroup,
+  doc,
+  updateDoc,
+  serverTimestamp,
   query,
   where,
   orderBy,
@@ -15,6 +18,7 @@ import {
 } from 'firebase/firestore';
 import { from, Observable } from 'rxjs';
 import { db } from '../firebase';
+import { joinName, normalizeName } from '../users/user-names';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -156,10 +160,11 @@ function userName(d: Record<string, unknown>): string {
 /**
  * First and last name for the admin list.
  *
- * The app writes firstName/lastName only at email sign-up and never again:
- * Complete Profile (Google and Apple accounts) and Edit Profile both write
- * fullName alone. So the stored pair is missing for social sign-ins and stale
- * after any rename. It's used only while it still spells fullName; otherwise
+ * Before 2.14 the app wrote firstName/lastName only at email sign-up:
+ * Complete Profile (Google and Apple accounts) and Edit Profile wrote fullName
+ * alone. From 2.14 every profile save writes all three, as does Edit name on
+ * the Users page. Older accounts can still have no pair, or a stale one after
+ * a rename, so the pair is used only while it still spells fullName. Otherwise
  * fullName is split at its first space, and flagged so the page can say so.
  */
 function splitName(d: Record<string, unknown>): { firstName: string; lastName: string; nameFromFull: boolean } {
@@ -369,6 +374,26 @@ export class AdminApiService {
     const total = users.length;
     users = users.slice((page - 1) * pageSize, page * pageSize);
     return { users, total, page, limit: pageSize };
+  }
+
+  /**
+   * Saves a user's first and last name, with fullName set to the two joined,
+   * as the app's profile save does from 2.14. Check the names with nameProblem
+   * first. firestore.rules lets the admin account write any user document.
+   *
+   * Team rosters keep their own copy of each member's name, which managers can
+   * edit, so they don't change. Nor does the sign-in account's display name:
+   * only the Admin SDK can set another user's.
+   */
+  async updateUserName(uid: string, firstName: string, lastName: string):
+    Promise<{ firstName: string; lastName: string; fullName: string }> {
+    const saved = {
+      firstName: normalizeName(firstName),
+      lastName:  normalizeName(lastName),
+      fullName:  joinName(firstName, lastName),
+    };
+    await updateDoc(doc(db, 'users', uid), { ...saved, updatedAt: serverTimestamp() });
+    return saved;
   }
 
   // ── Teams ──────────────────────────────────────────────────────────────────
