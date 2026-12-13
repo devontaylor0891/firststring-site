@@ -1,0 +1,51 @@
+<p class="video-card__label">See it happen</p>
+
+<div class="video-card__frame" [class.video-card__frame--green]="accent() === 'green'">
+  @if (started()) {
+    <video
+      #player
+      class="video-card__media"
+      controls
+      playsinline
+      autoplay
+      preload="none"
+      [src]="src()"
+      [poster]="poster()"
+      [attr.aria-label]="title()"
+      (play)="onPlay(player)"
+    >
+      @if (captionsSrc(); as captions) {
+        <track kind="captions" srclang="en" label="English" default [src]="captions" />
+      }
+    </video>
+  } @else {
+    <button
+      type="button"
+      class="video-card__poster"
+      [attr.aria-label]="'Play the ' + title() + ' video, ' + duration()"
+      (click)="start()"
+    >
+      <img
+        class="video-card__media"
+        [src]="poster()"
+        alt=""
+        width="720"
+        height="900"
+        loading="lazy"
+        decoding="async"
+      />
+      <span class="video-card__play" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <path
+            d="M8 5.6v12.8a1 1 0 0 0 1.53.85l10.2-6.4a1 1 0 0 0 0-1.7L9.53 4.75A1 1 0 0 0 8 5.6z"
+            fill="currentColor"
+          />
+        </svg>
+      </span>
+      <span class="video-card__title" aria-hidden="true">{{ title() }}</span>
+      <span class="video-card__duration" aria-hidden="true">{{ duration() }}</span>
+    </button>
+  }
+</div>
+
+<p class="video-card__caption">{{ caption() }}</p>

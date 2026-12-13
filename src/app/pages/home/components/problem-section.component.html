@@ -13,52 +13,68 @@
       <p class="problem__statement">FirstString does.</p>
     </div>
 
-    <div class="problem__mockup">
-      <div class="problem__mockup-col">
-        <p class="problem__mockup-label problem__mockup-label--bad">The old way</p>
-        <div class="problem__chat">
-          <div class="problem__chat-msg">
-            <span class="problem__chat-sender">Jordan</span>
-            <span class="problem__chat-bubble">"Can't make Sunday, something came up"</span>
-            <span class="problem__chat-time">Saturday 11:42 PM</span>
+    <div class="problem__compare">
+      <div class="problem__chats">
+        <div class="problem__mockup">
+          <div class="problem__mockup-col">
+            <p class="problem__mockup-label problem__mockup-label--bad">The old way</p>
+            <div class="problem__chat">
+              <div class="problem__chat-msg">
+                <span class="problem__chat-sender">Jordan</span>
+                <span class="problem__chat-bubble">"Can't make Sunday, something came up"</span>
+                <span class="problem__chat-time">Saturday 11:42 PM</span>
+              </div>
+              <div class="problem__chat-msg problem__chat-msg--you">
+                <span class="problem__chat-sender">You, to the group</span>
+                <span class="problem__chat-bubble problem__chat-bubble--you">"Anyone know someone who can fill in tomorrow?"</span>
+                <span class="problem__chat-time">Saturday 11:43 PM</span>
+              </div>
+              <div class="problem__chat-msg">
+                <span class="problem__chat-sender">Group chat</span>
+                <span class="problem__chat-bubble problem__chat-bubble--silent">No replies yet...</span>
+                <span class="problem__chat-time">Sunday 7:04 AM</span>
+              </div>
+            </div>
           </div>
-          <div class="problem__chat-msg problem__chat-msg--you">
-            <span class="problem__chat-sender">You, to the group</span>
-            <span class="problem__chat-bubble problem__chat-bubble--you">"Anyone know someone who can fill in tomorrow?"</span>
-            <span class="problem__chat-time">Saturday 11:43 PM</span>
+
+          <div class="problem__mockup-vs">
+            <span class="problem__mockup-vs-badge">VS</span>
           </div>
-          <div class="problem__chat-msg">
-            <span class="problem__chat-sender">Group chat</span>
-            <span class="problem__chat-bubble problem__chat-bubble--silent">No replies yet...</span>
-            <span class="problem__chat-time">Sunday 7:04 AM</span>
+
+          <div class="problem__mockup-col">
+            <p class="problem__mockup-label problem__mockup-label--good">With FirstString</p>
+            <div class="problem__notifications">
+              <div class="problem__notification">
+                <div class="problem__notification-top">
+                  <span class="problem__notification-app">FirstString</span>
+                  <span class="problem__notification-auto">automatic</span>
+                </div>
+                <p class="problem__notification-body">Jordan dropped. Callup sent to Alex (2nd string). Confirm by 9 AM or next in line gets it.</p>
+                <span class="problem__notification-time">Saturday 11:43 PM</span>
+              </div>
+              <div class="problem__notification problem__notification--confirmed">
+                <div class="problem__notification-top">
+                  <span class="problem__notification-app">Alex confirmed</span>
+                </div>
+                <p class="problem__notification-body">Spot filled. Roster complete.</p>
+                <span class="problem__notification-time">Saturday 11:51 PM</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="problem__mockup-vs">
-        <span class="problem__mockup-vs-badge">VS</span>
-      </div>
-
-      <div class="problem__mockup-col">
-        <p class="problem__mockup-label problem__mockup-label--good">With FirstString</p>
-        <div class="problem__notifications">
-          <div class="problem__notification">
-            <div class="problem__notification-top">
-              <span class="problem__notification-app">FirstString</span>
-              <span class="problem__notification-auto">automatic</span>
-            </div>
-            <p class="problem__notification-body">Jordan dropped. Callup sent to Alex (2nd string). Confirm by 9 AM or next in line gets it.</p>
-            <span class="problem__notification-time">Saturday 11:43 PM</span>
-          </div>
-          <div class="problem__notification problem__notification--confirmed">
-            <div class="problem__notification-top">
-              <span class="problem__notification-app">Alex confirmed</span>
-            </div>
-            <p class="problem__notification-body">Spot filled. Roster complete.</p>
-            <span class="problem__notification-time">Saturday 11:51 PM</span>
-          </div>
-        </div>
-      </div>
+      <app-video-card
+        id="see-it-happen"
+        class="problem__video"
+        [src]="video.src"
+        [poster]="video.poster"
+        [title]="video.title"
+        [duration]="video.duration"
+        [caption]="video.caption"
+        [captionsSrc]="video.captionsSrc"
+        [accent]="video.accent"
+      />
     </div>
 
     <p class="problem__tagline">And you didn't have to send a single text.</p>

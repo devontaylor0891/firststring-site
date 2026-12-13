@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 import { NgClass } from '@angular/common';
+import { VideoCardComponent } from '../../../shared/video-card/video-card.component';
+import { ROSTER_NUMBERS_VIDEO } from '../../../shared/video-card/explainer-videos';
 
 interface Tier {
   badge: string;
@@ -11,11 +13,13 @@ interface Tier {
 @Component({
   selector: 'app-string-system-section',
   standalone: true,
-  imports: [NgClass],
+  imports: [NgClass, VideoCardComponent],
   templateUrl: './string-system-section.component.html',
   styleUrl: './string-system-section.component.scss',
 })
 export class StringSystemSectionComponent {
+  protected readonly video = ROSTER_NUMBERS_VIDEO;
+
   readonly tiers: Tier[] = [
     {
       badge: '1st String',

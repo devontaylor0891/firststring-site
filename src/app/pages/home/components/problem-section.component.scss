@@ -36,15 +36,42 @@
     color: var(--text-main) !important;
   }
 
+  // Chat comparison on the left, Callups video on the right from 900px; stacked (video
+  // second) below that.
+  &__compare {
+    display: grid;
+    gap: 48px;
+    justify-items: center;
+    max-width: 860px;
+    margin: 0 auto 48px;
+
+    @media (min-width: 900px) {
+      grid-template-columns: minmax(0, 1fr) 380px;
+      align-items: center;
+      max-width: none;
+    }
+  }
+
+  // The comparison sizes itself to this column, not the viewport: beside the video it can be
+  // as narrow as ~420px.
+  &__chats {
+    container-type: inline-size;
+    width: 100%;
+  }
+
+  &__video {
+    // Clears the sticky nav when the hero's "See How It Works" scrolls here.
+    scroll-margin-top: 80px;
+  }
+
   &__mockup {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     gap: 24px;
     align-items: stretch;
-    max-width: 860px;
-    margin: 0 auto 48px;
 
-    @media (max-width: 640px) {
+    // 608px is the column width at the old 640px viewport breakpoint.
+    @container (max-width: 608px) {
       grid-template-columns: 1fr;
       gap: 24px;
     }
@@ -67,7 +94,7 @@
       background: rgba(27, 47, 110, 0.12);
     }
 
-    @media (max-width: 640px) {
+    @container (max-width: 608px) {
       &::before {
         top: 50%;
         bottom: auto;

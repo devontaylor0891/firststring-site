@@ -1,6 +1,12 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { StoreBadgesComponent } from '../../components/store-badges/store-badges.component';
+import { VideoCardComponent } from '../../shared/video-card/video-card.component';
+import {
+  CALLUPS_VIDEO,
+  ExplainerVideo,
+  ROSTER_NUMBERS_VIDEO,
+} from '../../shared/video-card/explainer-videos';
 
 interface FeatureRow {
   id: string;
@@ -8,12 +14,14 @@ interface FeatureRow {
   title: string;
   label: string;
   detail: string;
+  /** Explainer shown beside the text. */
+  video?: ExplainerVideo;
 }
 
 @Component({
   selector: 'app-features',
   standalone: true,
-  imports: [RouterLink, StoreBadgesComponent],
+  imports: [RouterLink, StoreBadgesComponent, VideoCardComponent],
   templateUrl: './features.component.html',
   styleUrl: './features.component.scss',
 })
@@ -42,6 +50,7 @@ export class FeaturesComponent {
       label: 'Your callup order, built in',
       detail:
         'Assign each player to 1st, 2nd, or 3rd string. When a spot opens up, FirstString works down the list automatically: it pushes the next eligible player, gives them a window to confirm, then moves on if they don\'t respond. Your core players always get priority. You don\'t lift a finger.',
+      video: ROSTER_NUMBERS_VIDEO,
     },
     {
       id: 'feature-callups',
@@ -50,6 +59,7 @@ export class FeaturesComponent {
       label: 'Never scramble for subs again',
       detail:
         'When someone cancels, the callup chain fires instantly. The next player on your roster gets a push notification with a countdown to confirm. No response? The spot moves to the next person automatically. Need to override? One tap from the attendance view and the system adjusts.',
+      video: CALLUPS_VIDEO,
     },
     {
       id: 'feature-roster',

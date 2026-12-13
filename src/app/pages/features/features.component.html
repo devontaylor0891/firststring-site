@@ -24,16 +24,28 @@
     @for (feature of features; track feature.id; let i = $index) {
       <div class="feature-row" [id]="feature.id">
         <div class="container">
-          <div class="feature-row__inner">
+          <div class="feature-row__inner" [class.feature-row__inner--with-video]="!!feature.video">
             <div class="feature-row__text">
               <div class="feature-row__icon">{{ feature.icon }}</div>
               <div class="feature-row__label">{{ feature.label }}</div>
               <h2 class="feature-row__title">{{ feature.title }}</h2>
               <p class="feature-row__detail text-sub">{{ feature.detail }}</p>
-              <button class="feature-row__back" (click)="scrollToTop()" aria-label="Back to top">
-                &#x2303; Back to top
-              </button>
             </div>
+            @if (feature.video; as video) {
+              <app-video-card
+                class="feature-row__video"
+                [src]="video.src"
+                [poster]="video.poster"
+                [title]="video.title"
+                [duration]="video.duration"
+                [caption]="video.caption"
+                [captionsSrc]="video.captionsSrc"
+                [accent]="video.accent"
+              />
+            }
+            <button class="feature-row__back" (click)="scrollToTop()" aria-label="Back to top">
+              &#x2303; Back to top
+            </button>
           </div>
         </div>
       </div>

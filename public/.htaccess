@@ -1,5 +1,8 @@
 RewriteEngine On
 
+# Caption tracks for the explainer videos. Firefox ignores a <track> served with any other type.
+AddType text/vtt .vtt
+
 # Force HTTPS
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
