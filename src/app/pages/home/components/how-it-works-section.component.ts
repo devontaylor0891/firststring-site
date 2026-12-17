@@ -16,39 +16,39 @@ export class HowItWorksSectionComponent {
   readonly steps: Step[] = [
     {
       number: 1,
-      title: 'Set Your Strings',
+      title: 'Set your strings',
       description:
-        'Assign each player to 1st, 2nd, or 3rd string. Your core players are always prioritized. Your roster order stays yours to control.',
+        'Put each player on 1st, 2nd or 3rd string: regulars, subs and spares. Your regulars always come first, and you control the order.',
     },
     {
       number: 2,
-      title: 'Windows Open Automatically',
+      title: 'Windows open automatically',
       description:
-        'RSVP windows open by string tier: 1st stringers first, then 2nd, then 3rd. No overlap, no jumping the queue.',
+        'RSVP windows open by string tier: 1st stringers first, then 2nd, then 3rd. No overlap, no jumping the line.',
     },
     {
       number: 3,
-      title: 'Callups Fire on Drops',
+      title: 'Callups fire on drops',
       description:
-        'Someone cancels? The next eligible player gets a callup push instantly, with a countdown to confirm before the spot moves on.',
+        'Someone cancels? The next player in line gets the callup instantly, with a countdown to confirm before the spot moves on.',
     },
     {
       number: 4,
-      title: 'Reminders Close the Loop',
+      title: 'Reminders close the loop',
       description:
-        '30 minutes before a callup expires, the player gets a nudge. If they confirm, great. If not, the next person is up automatically.',
+        '30 minutes before a callup expires, the player gets a reminder. If they confirm, great. If not, the next person is up automatically.',
     },
     {
       number: 5,
-      title: 'Nudge the Fence-Sitters',
+      title: 'Nudge the fence-sitters',
       description:
-        'One tap to push non-responders, by position or all at once. Per-player cooldowns mean no one gets spammed.',
+        'One tap nudges anyone who hasn\'t answered, by position or all at once. Each player has a cooldown, so no one gets spammed.',
     },
     {
       number: 6,
-      title: 'Override Anytime',
+      title: 'Override anytime',
       description:
-        'Need to manually confirm someone? One tap from the attendance modal. The system adjusts counts and queues automatically.',
+        'Need to confirm someone yourself? One tap from the attendance screen. FirstString updates the counts and the waitlist for you.',
     },
   ];
 }

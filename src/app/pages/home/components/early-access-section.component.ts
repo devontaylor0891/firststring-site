@@ -3,7 +3,7 @@ import { StoreBadgesComponent } from '../../../components/store-badges/store-bad
 
 const FB_URL = 'https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ffirststringapp.com';
 const SHARE_TEXT =
-  'FirstString is sports team management built for rec captains: roster, scheduling, automatic callups when someone drops, and more. Free on iPhone and Android during early access: https://firststringapp.com';
+  'FirstString is a rec team app that fills open spots for you: when someone drops, the next player in line gets the offer. Free on iPhone and Android during the beta and for the rest of this season: https://firststringapp.com';
 
 @Component({
   selector: 'app-early-access-section',

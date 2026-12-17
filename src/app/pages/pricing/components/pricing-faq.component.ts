@@ -21,7 +21,7 @@ export class PricingFaqComponent {
     {
       question: 'Is there a free trial?',
       answer:
-        "We're currently in beta, and FirstString is free during early access. Download it from the App Store or Google Play. Beta users get the first season free and locked-in pricing when paid subscriptions begin.",
+        "FirstString is free during the beta and for the rest of this season. Download it from the App Store or Google Play. Once paid plans start, each team's free trial lasts until 14 days after its first scheduled game is played.",
       open: signal(false),
     },
     {
@@ -39,7 +39,7 @@ export class PricingFaqComponent {
     {
       question: 'Can I manage multiple teams?',
       answer:
-        'Yes. Each team is its own subscription at $50/year. If you run two teams, you\'d have two subscriptions, one per team.',
+        'Yes. Each team is its own subscription: $79 a year or $12.99 a month, CAD. If you run two teams, you\'d have two subscriptions, one per team.',
       open: signal(false),
     },
   ];

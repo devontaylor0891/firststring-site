@@ -1,9 +1,9 @@
 <div class="contact-page">
   <header class="contact-hero section">
     <div class="container contact-hero__inner">
-      <h1 class="contact-hero__title">Get In Touch</h1>
+      <h1 class="contact-hero__title">Get in touch</h1>
       <p class="contact-hero__sub">
-        Have a question or want to learn more? We'd love to hear from you.
+        Questions, feedback or a sport you want FirstString to cover next? Send a message.
       </p>
     </div>
   </header>
@@ -14,7 +14,7 @@
         @if (submitted()) {
           <div class="contact-success">
             <span class="contact-success__icon">✓</span>
-            <p class="contact-success__message">Thanks! We'll be in touch soon.</p>
+            <p class="contact-success__message">Thanks! Your message is on its way.</p>
           </div>
         } @else {
           <form [formGroup]="form" (ngSubmit)="onSubmit()" class="contact-form" novalidate>
@@ -59,7 +59,7 @@
                 class="contact-form__input contact-form__textarea"
                 [class.contact-form__input--error]="form.get('message')?.invalid && form.get('message')?.touched"
                 formControlName="message"
-                placeholder="Tell us what's on your mind..."
+                placeholder="What's on your mind?"
                 rows="5"
               ></textarea>
               @if (form.get('message')?.touched) {
@@ -73,7 +73,7 @@
 
             @if (error()) {
               <p class="contact-form__error contact-form__error--send" role="alert">
-                Something went wrong sending your message. Please try again, or email us directly at
+                Something went wrong sending your message. Try again, or email
                 <a [href]="'mailto:' + email">{{ email }}</a>.
               </p>
             }
@@ -83,14 +83,14 @@
               class="pill-btn pill-btn-primary contact-form__submit"
               [disabled]="sending()"
             >
-              {{ sending() ? 'Sending…' : 'Send Message' }}
+              {{ sending() ? 'Sending…' : 'Send message' }}
             </button>
           </form>
         }
       </div>
 
       <div class="contact-info">
-        <p class="contact-info__text">Or reach us directly at</p>
+        <p class="contact-info__text">Or email</p>
         <a [href]="'mailto:' + email" class="contact-info__email">{{ email }}</a>
       </div>
     </div>

@@ -11,7 +11,7 @@ import { COMPANY, formatCompanyAddress } from '../../shared/constants';
 })
 export class TermsComponent {
   readonly effectiveDate = 'September 18, 2026';
-  readonly lastUpdated = 'September 18, 2026';
+  readonly lastUpdated = 'December 16, 2026';
   readonly minimumAge = 16;
   readonly contactEmail = COMPANY.email;
   readonly legalName = COMPANY.legalName;
