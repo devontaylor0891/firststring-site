@@ -17,7 +17,7 @@
 
 body {
   font-family: 'Barlow', sans-serif;
-  background: var(--surface);
+  background: var(--white);
   color: var(--text-main);
   min-height: 100vh;
 }
@@ -39,9 +39,4 @@ ul {
 button {
   font-family: inherit;
   cursor: pointer;
-}
-
-// Brevo form input overrides
-#sib-container input.early-access__input {
-  background: rgba(255, 255, 255, 0.08) !important;
 }

@@ -1,6 +1,6 @@
 .login-page {
   min-height: 100vh;
-  background: var(--navy-dark);
+  background: var(--navy);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -65,9 +65,9 @@
   text-align: left;
 
   &.alert-error {
-    background: #fef2f2;
-    color: #dc2626;
-    border: 1px solid #fecaca;
+    background: rgba(185, 28, 28, 0.08);
+    color: var(--alert-red);
+    border: 1px solid rgba(185, 28, 28, 0.25);
   }
 }
 

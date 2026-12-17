@@ -14,7 +14,7 @@
   padding: 1.25rem 1.5rem;
   box-shadow: var(--shadow-card);
 
-  &--green .kpi-value { color: #16a34a; }
+  &--green .kpi-value { color: var(--green); }
 
   .kpi-label {
     font-size: 0.75rem;
@@ -165,7 +165,7 @@
     flex-shrink: 0;
     background: var(--text-sub);
 
-    &[data-plan="free"]   { background: #9ca3af; }
+    &[data-plan="free"]   { background: var(--text-sub); }
     &[data-plan="single"] { background: var(--navy); }
     &[data-plan="club"]   { background: var(--gold); }
     &[data-plan="org"]    { background: var(--green); }
@@ -174,7 +174,7 @@
   .plan-bar-wrap {
     flex: 1;
     height: 8px;
-    background: #f3f4f6;
+    background: var(--surface);
     border-radius: 4px;
     overflow: hidden;
   }
@@ -203,7 +203,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.7rem 0;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid var(--line);
   text-decoration: none;
   color: var(--navy);
   font-size: 0.9rem;
@@ -211,7 +211,7 @@
   transition: color 0.1s;
 
   &:last-child { border-bottom: none; }
-  &:hover { color: var(--navy-dark); }
+  &:hover { text-decoration: underline; }
 
   svg { color: var(--text-sub); }
 }
@@ -224,4 +224,4 @@
   font-size: 0.9rem;
 }
 
-.error-state { color: #dc2626; }
+.error-state { color: var(--alert-red); }

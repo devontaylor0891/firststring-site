@@ -1,5 +1,5 @@
 .problem {
-  background: #fff;
+  background: var(--white);
 
   &__header {
     text-align: center;
@@ -11,7 +11,6 @@
     font-weight: 700;
     font-size: clamp(2rem, 4vw, 3rem);
     color: var(--text-main);
-    text-transform: uppercase;
     line-height: 1.1;
   }
 
@@ -25,7 +24,7 @@
     p {
       font-size: 1.05rem;
       line-height: 1.75;
-      color: var(--text-sub);
+      color: var(--text-main);
     }
   }
 
@@ -64,7 +63,7 @@
       left: 50%;
       transform: translateX(-50%);
       width: 1px;
-      background: rgba(27, 47, 110, 0.12);
+      background: rgba(45, 60, 89, 0.12);
     }
 
     @media (max-width: 640px) {
@@ -87,7 +86,7 @@
     height: 52px;
     border-radius: 50%;
     background: var(--navy);
-    color: #fff;
+    color: var(--white);
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 700;
     font-size: 1.1rem;
@@ -95,7 +94,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 16px rgba(27, 47, 110, 0.25);
+    box-shadow: 0 4px 16px rgba(45, 60, 89, 0.25);
   }
 
   &__mockup-label {
@@ -106,19 +105,19 @@
     text-transform: uppercase;
     margin-bottom: 10px;
 
-    &--bad { color: var(--red); }
+    &--bad { color: var(--foam-red); }
     &--good { color: var(--green); }
   }
 
   &__chat {
-    background: #fff;
-    border: 1px solid #e4e9f5;
+    background: var(--white);
+    border: 1px solid var(--line);
     border-radius: 16px;
     padding: 20px;
     display: flex;
     flex-direction: column;
     gap: 16px;
-    box-shadow: 0 2px 16px rgba(27, 47, 110, 0.07);
+    box-shadow: 0 2px 16px rgba(45, 60, 89, 0.07);
   }
 
   &__chat-msg {
@@ -139,7 +138,7 @@
   }
 
   &__chat-bubble {
-    background: #f0f3fa;
+    background: var(--surface);
     border-radius: 12px 12px 12px 4px;
     padding: 10px 14px;
     font-size: 0.88rem;
@@ -149,7 +148,7 @@
 
     &--you {
       background: var(--navy);
-      color: #fff;
+      color: var(--white);
       border-radius: 12px 12px 4px 12px;
     }
 
@@ -171,18 +170,18 @@
   }
 
   &__notification {
-    background: #fff;
-    border: 1px solid #e4e9f5;
-    border-left: 3px solid var(--green);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--gold);
     border-radius: 12px;
     padding: 16px;
     display: flex;
     flex-direction: column;
     gap: 6px;
-    box-shadow: 0 2px 16px rgba(27, 47, 110, 0.07);
+    box-shadow: 0 2px 16px rgba(45, 60, 89, 0.07);
 
     &--confirmed {
-      border-left-color: var(--gold);
+      border-left-color: var(--green);
     }
   }
 
@@ -204,7 +203,7 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     background: var(--green);
-    color: #fff;
+    color: var(--white);
     padding: 2px 7px;
     border-radius: 9999px;
   }

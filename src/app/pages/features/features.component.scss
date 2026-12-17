@@ -1,9 +1,9 @@
 .features-page {
-  background: var(--surface);
+  background: var(--white);
 }
 
 .features-hero {
-  background: var(--navy-dark);
+  background: var(--navy);
   padding-bottom: 80px;
 
   @media (max-width: 768px) {
@@ -26,7 +26,7 @@
 
   &__title {
     font-size: clamp(2.2rem, 5vw, 3.8rem);
-    color: var(--white);
+    color: var(--cream);
     line-height: 1.1;
     max-width: 600px;
   }
@@ -58,7 +58,7 @@
     align-items: center;
     gap: 12px;
     padding: 16px 20px;
-    background: var(--surface);
+    background: var(--cream);
     border: 1.5px solid transparent;
     border-radius: var(--radius-card);
     cursor: pointer;
@@ -71,11 +71,6 @@
       background: var(--white);
       transform: translateY(-2px);
     }
-  }
-
-  &__icon {
-    font-size: 1.6rem;
-    flex-shrink: 0;
   }
 
   &__label {
@@ -103,7 +98,7 @@
   }
 
   &:nth-child(even) {
-    background: var(--surface);
+    background: var(--cream);
   }
 
   &__inner {
@@ -115,12 +110,6 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
-  }
-
-  &__icon {
-    font-size: 2.8rem;
-    line-height: 1;
-    margin-bottom: 4px;
   }
 
   &__label {
@@ -183,7 +172,7 @@
 
   &__title {
     font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-    color: var(--white);
+    color: var(--cream);
   }
 
   &__sub {

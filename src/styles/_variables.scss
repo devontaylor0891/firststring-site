@@ -1,16 +1,21 @@
+// Brand palette. BRAND.md is the source; keep these in step with it.
 :root {
-  --navy: #1b2f6e;
-  --navy-dark: #152559;
-  --surface: #f0f3fa;
+  --navy: #2d3c59; // bars, dark sections, headings, body text
+  --cream: #f7ead1; // light sections, headlines on navy
+  --green: #2b7a4b; // Varsity green: buttons on white and cream, with white text
+  --green-light: #7ed09a; // buttons on navy, with navy text. Never white text.
+  --gold: #f59e0b; // star gold: highlights on navy
+  --foam-red: #c23a4a; // logo, thin lines, small labels on white. Never buttons.
+  --dark-red: #75222a; // punch-line words on cream
+  --alert-red: #b91c1c; // errors and delete buttons
+  --surface: #f0f3fa; // page grey, for the admin pages
+  --line: #e2e7f3; // borders and dividers
   --white: #ffffff;
-  --text-main: #0f1e4a;
-  --text-sub: #6b7ba4;
-  --green: #2ecc71;
-  --gold: #f0b429;
-  --red: #e74c3c;
+  --text-main: #2d3c59;
+  --text-sub: #56617a; // small print and captions
   --radius-card: 14px;
   --radius-pill: 9999px;
-  --shadow-card: 0 2px 12px rgba(27, 47, 110, 0.07);
+  --shadow-card: 0 2px 12px rgba(45, 60, 89, 0.08);
 }
 
 // Responsive breakpoints

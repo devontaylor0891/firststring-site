@@ -3,9 +3,9 @@
   width: 100%;
 }
 
-// Contrast (WCAG AA, 4.5:1): quote text uses --text-main and the team uses --navy, both 11:1 or
-// better on white and on --surface. --text-sub is avoided here because it is only 4.2:1 on white.
-// The red quotation mark is decorative and aria-hidden, so it has no contrast requirement.
+// Contrast (WCAG AA, 4.5:1): quote text uses --text-main and the team uses --navy, both 9:1 or
+// better on white and on cream. The red quotation mark is decorative and aria-hidden, so it has no
+// contrast requirement; on cream it switches to dark red, as the brand guide asks.
 .testimonial {
   position: relative;
   max-width: 720px;
@@ -13,7 +13,7 @@
   padding: 40px 40px 36px;
   background: var(--white);
   border-radius: var(--radius-card);
-  box-shadow: 0 4px 24px rgba(27, 47, 110, 0.1);
+  box-shadow: 0 4px 24px rgba(45, 60, 89, 0.1);
   text-align: center;
 
   @media (max-width: 768px) {
@@ -34,7 +34,7 @@
     // and below so the mark sits close to the quote. In em, so it scales with font-size.
     height: 0.44em;
     margin: -0.18em 0 12px;
-    color: var(--red);
+    color: var(--foam-red);
     user-select: none;
 
     @media (max-width: 480px) {
@@ -86,7 +86,7 @@
 
   &__sep {
     margin: 0 6px;
-    color: var(--red);
+    color: var(--foam-red);
   }
 
   &__team {
@@ -96,8 +96,8 @@
   // Extends the global .badge pill. Navy on gold tint is about 11:1.
   &__label {
     font-weight: 600;
-    background: rgba(240, 180, 41, 0.2);
-    border: 1px solid rgba(240, 180, 41, 0.55);
+    background: rgba(245, 158, 11, 0.2);
+    border: 1px solid rgba(245, 158, 11, 0.55);
     color: var(--navy);
   }
 
@@ -105,7 +105,7 @@
   &--inset {
     max-width: none;
     padding: 24px 20px 20px;
-    background: var(--surface);
+    background: var(--cream);
     box-shadow: none;
 
     @media (max-width: 480px) {
@@ -114,6 +114,7 @@
 
     .testimonial__mark {
       font-size: 6.5rem;
+      color: var(--dark-red);
     }
 
     .testimonial__quote p {

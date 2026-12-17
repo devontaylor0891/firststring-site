@@ -1,5 +1,5 @@
 .contact-page {
-  background: var(--surface);
+  background: var(--cream);
   min-height: 100vh;
 }
 
@@ -18,7 +18,7 @@
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 700;
     font-size: clamp(2.2rem, 5vw, 3.4rem);
-    color: var(--white);
+    color: var(--cream);
     line-height: 1.1;
     margin: 0;
   }
@@ -93,8 +93,8 @@
     font-family: 'Barlow', sans-serif;
     font-size: 1rem;
     color: var(--text-main);
-    background: var(--surface);
-    border: 1.5px solid rgba(27, 47, 110, 0.15);
+    background: var(--white);
+    border: 1.5px solid rgba(45, 60, 89, 0.15);
     border-radius: 8px;
     padding: 12px 14px;
     outline: none;
@@ -109,14 +109,14 @@
 
     &:focus {
       border-color: var(--navy);
-      box-shadow: 0 0 0 3px rgba(27, 47, 110, 0.1);
+      box-shadow: 0 0 0 3px rgba(45, 60, 89, 0.1);
     }
 
     &--error {
-      border-color: var(--red);
+      border-color: var(--alert-red);
 
       &:focus {
-        box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+        box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.1);
       }
     }
   }
@@ -129,7 +129,7 @@
   &__error {
     font-family: 'Barlow', sans-serif;
     font-size: 0.83rem;
-    color: var(--red);
+    color: var(--alert-red);
     margin: 0;
   }
 
@@ -173,7 +173,7 @@
     justify-content: center;
     width: 56px;
     height: 56px;
-    background: rgba(46, 204, 113, 0.12);
+    background: rgba(43, 122, 75, 0.12);
     color: var(--green);
     font-size: 1.8rem;
     font-weight: 700;
@@ -210,7 +210,7 @@
     transition: color 0.15s ease;
 
     &:hover {
-      color: var(--red);
+      color: var(--foam-red);
     }
   }
 }

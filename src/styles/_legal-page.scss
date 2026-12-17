@@ -8,7 +8,7 @@
 /// nothing in the templates has to change.
 @mixin legal-page($p) {
   .#{$p}-page {
-    background: var(--surface);
+    background: var(--cream);
   }
 
   /* ---------- Hero ---------- */
@@ -23,6 +23,7 @@
 
     &__title {
       font-size: 2.75rem;
+      color: var(--cream);
       line-height: 1.15;
       margin-bottom: 16px;
 
@@ -143,7 +144,7 @@
     & + & {
       margin-top: 40px;
       padding-top: 40px;
-      border-top: 1px solid rgba(27, 47, 110, 0.1);
+      border-top: 1px solid rgba(45, 60, 89, 0.1);
     }
 
     &__title {
@@ -165,7 +166,7 @@
 
     /* Callout treatment for summary and other highlighted sections */
     &--highlight {
-      background: var(--surface);
+      background: var(--cream);
       border-left: 4px solid var(--green);
       border-radius: 0 var(--radius-card) var(--radius-card) 0;
       padding: 28px 32px;
@@ -195,7 +196,7 @@
 
   /* Carrier-mandated wording. Called out so a reviewer scanning for it finds it. */
   .#{$p}-sms-carveout {
-    background: var(--surface);
+    background: var(--cream);
     border-left: 4px solid var(--green);
     border-radius: 0 var(--radius-card) var(--radius-card) 0;
     padding: 16px 20px;
@@ -225,13 +226,13 @@
     td {
       text-align: left;
       padding: 12px 14px;
-      border-bottom: 1px solid rgba(27, 47, 110, 0.1);
+      border-bottom: 1px solid rgba(45, 60, 89, 0.1);
       line-height: 1.6;
       vertical-align: top;
     }
 
     th {
-      background: var(--surface);
+      background: var(--cream);
       color: var(--navy);
       font-weight: 700;
       white-space: nowrap;
@@ -248,7 +249,7 @@
 
   /* ---------- Footer bits ---------- */
   .#{$p}-contact {
-    background: var(--surface);
+    background: var(--cream);
     border-radius: var(--radius-card);
     padding: 20px 24px;
     line-height: 1.8 !important;
@@ -257,7 +258,7 @@
   .#{$p}-backlink {
     margin-top: 48px;
     padding-top: 24px;
-    border-top: 1px solid rgba(27, 47, 110, 0.1);
+    border-top: 1px solid rgba(45, 60, 89, 0.1);
     font-weight: 600;
   }
 }

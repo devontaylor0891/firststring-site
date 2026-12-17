@@ -10,8 +10,7 @@
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 700;
     font-size: clamp(2rem, 4vw, 3rem);
-    color: var(--white);
-    text-transform: uppercase;
+    color: var(--cream);
     line-height: 1.1;
   }
 
@@ -45,8 +44,8 @@
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: var(--green);
-    color: #fff;
+    background: var(--green-light);
+    color: var(--navy);
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 700;
     font-size: 1rem;

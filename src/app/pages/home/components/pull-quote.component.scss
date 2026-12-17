@@ -13,9 +13,9 @@
 
   &__text {
     font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 600;
+    font-weight: 700;
     font-size: clamp(1.4rem, 3vw, 2rem);
-    color: rgba(255, 255, 255, 0.88);
+    color: var(--cream);
     text-align: center;
     line-height: 1.45;
     max-width: 720px;
@@ -33,7 +33,7 @@
   &__share-prompt {
     font-family: 'Barlow', sans-serif;
     font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(255, 255, 255, 0.75);
     margin: 0;
   }
 
@@ -61,15 +61,15 @@
       opacity: 0.85;
     }
 
+    // Facebook's current brand blue; white text on it is 4.8:1.
     &--fb {
-      background: #1877f2;
-      color: #fff;
+      background: #0866ff;
+      color: var(--white);
     }
 
     &--copy {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--white);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: var(--green-light);
+      color: var(--navy);
     }
   }
 

@@ -40,9 +40,16 @@
 }
 
 .pill-btn-secondary {
-  background-color: var(--surface);
+  background-color: var(--white);
   color: var(--navy);
   border-color: var(--navy);
+}
+
+// Buttons on navy: light green with navy text. White text fails contrast on light green.
+.pill-btn-on-navy {
+  background-color: var(--green-light);
+  color: var(--navy);
+  border-color: var(--green-light);
 }
 
 .section {
@@ -64,7 +71,7 @@
   margin-bottom: 12px;
 
   &--light {
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(255, 255, 255, 0.75);
   }
 }
 

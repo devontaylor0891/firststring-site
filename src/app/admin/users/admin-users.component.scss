@@ -42,7 +42,7 @@
   opacity: 0.45;
   cursor: not-allowed;
 
-  &:hover { border-color: #d1d5db; background: white; }
+  &:hover { border-color: var(--line); background: var(--white); }
 }
 
 .btn-save:not(:disabled) {
@@ -50,12 +50,12 @@
   background: var(--navy);
   color: var(--white);
 
-  &:hover { background: #142456; }
+  &:hover { opacity: 0.88; }
 }
 
 .data-table tbody tr.row-editing,
 .data-table tbody tr.edit-note-row {
-  background: #f8f9ff;
+  background: var(--surface);
 }
 
 // The editing row has no bottom border, so its note reads as part of it.
@@ -70,7 +70,7 @@
   width: 100%;
   min-width: 7rem;
   padding: 0.35rem 0.55rem;
-  border: 1.5px solid #d1d5db;
+  border: 1.5px solid var(--line);
   border-radius: 6px;
   font: inherit;
   font-weight: 600;
@@ -80,7 +80,7 @@
   &:focus {
     outline: none;
     border-color: var(--navy);
-    box-shadow: 0 0 0 3px rgba(27, 47, 110, 0.08);
+    box-shadow: 0 0 0 3px rgba(45, 60, 89, 0.08);
   }
 }
 
@@ -97,7 +97,7 @@
 }
 
 .edit-note { color: var(--text-sub); }
-.edit-error { color: #b91c1c; }
+.edit-error { color: var(--alert-red); }
 
 .table-note {
   font-size: 0.78rem;

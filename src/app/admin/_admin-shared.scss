@@ -28,7 +28,7 @@
     flex: 1;
     min-width: 180px;
     padding: 0.5rem 0.875rem;
-    border: 1.5px solid #d1d5db;
+    border: 1.5px solid var(--line);
     border-radius: 8px;
     font-size: 0.875rem;
     color: var(--text-main);
@@ -37,13 +37,13 @@
     &:focus {
       outline: none;
       border-color: var(--navy);
-      box-shadow: 0 0 0 3px rgba(27, 47, 110, 0.08);
+      box-shadow: 0 0 0 3px rgba(45, 60, 89, 0.08);
     }
   }
 
   select {
     padding: 0.5rem 0.75rem;
-    border: 1.5px solid #d1d5db;
+    border: 1.5px solid var(--line);
     border-radius: 8px;
     font-size: 0.875rem;
     color: var(--text-main);
@@ -71,7 +71,7 @@
   font-size: 0.875rem;
 
   thead {
-    border-bottom: 2px solid #f3f4f6;
+    border-bottom: 2px solid var(--line);
 
     th {
       padding: 0.75rem 1rem;
@@ -86,11 +86,11 @@
   }
 
   tbody tr {
-    border-bottom: 1px solid #f9fafb;
+    border-bottom: 1px solid var(--line);
     transition: background 0.1s;
 
     &:last-child { border-bottom: none; }
-    &:hover { background: #fafbff; }
+    &:hover { background: var(--surface); }
   }
 
   td {
@@ -131,26 +131,26 @@
   text-transform: uppercase;
   letter-spacing: 0.3px;
 
-  &.badge-active   { background: #dcfce7; color: #15803d; }
-  &.badge-inactive { background: #fee2e2; color: #b91c1c; }
-  &.badge-neutral  { background: #f3f4f6; color: var(--text-sub); }
+  &.badge-active   { background: rgba(43, 122, 75, 0.1); color: var(--green); }
+  &.badge-inactive { background: rgba(185, 28, 28, 0.08); color: var(--alert-red); }
+  &.badge-neutral  { background: var(--surface); color: var(--text-sub); }
 }
 
 .badge-plan {
-  background: #f3f4f6;
+  background: var(--surface);
   color: var(--text-main);
 
-  &[data-plan="free"]   { background: #f3f4f6; color: var(--text-sub); }
-  &[data-plan="single"] { background: #dbeafe; color: #1d4ed8; }
-  &[data-plan="club"]   { background: #fef9c3; color: #a16207; }
-  &[data-plan="org"]    { background: #dcfce7; color: #15803d; }
+  &[data-plan="free"]   { background: var(--surface); color: var(--text-sub); }
+  &[data-plan="single"] { background: rgba(45, 60, 89, 0.1); color: var(--navy); }
+  &[data-plan="club"]   { background: rgba(245, 158, 11, 0.2); color: var(--navy); }
+  &[data-plan="org"]    { background: rgba(43, 122, 75, 0.1); color: var(--green); }
 }
 
 .btn-row {
   padding: 3px 10px;
   font-size: 0.75rem;
   font-weight: 600;
-  border: 1.5px solid #d1d5db;
+  border: 1.5px solid var(--line);
   border-radius: 6px;
   background: white;
   color: var(--text-main);
@@ -160,7 +160,7 @@
 
   &:hover {
     border-color: var(--navy);
-    background: #f8f9ff;
+    background: var(--surface);
   }
 }
 
@@ -176,7 +176,7 @@
 
   .btn-page {
     padding: 0.4rem 0.875rem;
-    border: 1.5px solid #d1d5db;
+    border: 1.5px solid var(--line);
     border-radius: 7px;
     background: white;
     color: var(--text-main);
@@ -203,4 +203,4 @@
   font-size: 0.9rem;
 }
 
-.error-state { color: #dc2626; }
+.error-state { color: var(--alert-red); }

@@ -1,5 +1,5 @@
 .string-system {
-  background: var(--surface);
+  background: var(--cream);
 
   &__header {
     text-align: center;
@@ -11,14 +11,18 @@
     font-weight: 700;
     font-size: clamp(2rem, 4vw, 3rem);
     color: var(--text-main);
-    text-transform: uppercase;
     line-height: 1.1;
     margin-bottom: 16px;
   }
 
+  // Punch-line words on cream are dark red (brand guide).
+  &__punchline {
+    color: var(--dark-red);
+  }
+
   &__intro {
     font-size: 1.05rem;
-    color: var(--text-sub);
+    color: var(--text-main);
     line-height: 1.7;
     max-width: 580px;
     margin: 0 auto;
@@ -37,7 +41,7 @@
   }
 
   &__tier {
-    background: #fff;
+    background: var(--white);
     border-radius: var(--radius-card);
     padding: 32px 28px;
     box-shadow: var(--shadow-card);
@@ -61,17 +65,17 @@
     text-transform: uppercase;
 
     .string-system__tier--first & {
-      background: rgba(46, 204, 113, 0.15);
-      color: #1a9e50;
+      background: var(--green);
+      color: var(--white);
     }
 
     .string-system__tier--second & {
-      background: rgba(27, 47, 110, 0.1);
+      background: rgba(45, 60, 89, 0.1);
       color: var(--navy);
     }
 
     .string-system__tier--third & {
-      background: rgba(107, 123, 164, 0.15);
+      background: rgba(86, 97, 122, 0.12);
       color: var(--text-sub);
     }
   }
@@ -85,7 +89,7 @@
 
   &__tier-desc {
     font-size: 0.92rem;
-    color: var(--text-sub);
+    color: var(--text-main);
     line-height: 1.65;
   }
 

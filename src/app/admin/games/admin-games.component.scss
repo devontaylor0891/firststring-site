@@ -1,6 +1,6 @@
 @use '../admin-shared' as *;
 
-.badge.badge-scheduled { background: #dbeafe; color: #1d4ed8; }
+.badge.badge-scheduled { background: rgba(45, 60, 89, 0.1); color: var(--navy); }
 
 .cell-date {
   .game-day { color: var(--text-main); font-weight: 600; }

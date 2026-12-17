@@ -20,7 +20,7 @@
   white-space: nowrap;
   transition: background 0.15s;
 
-  &:hover { background: var(--navy-dark); }
+  &:hover { opacity: 0.88; }
 }
 
 .add-form-card {
@@ -62,7 +62,7 @@
 
     input, select {
       padding: 0.5rem 0.75rem;
-      border: 1.5px solid #d1d5db;
+      border: 1.5px solid var(--line);
       border-radius: 8px;
       font-size: 0.875rem;
       color: var(--text-main);
@@ -88,14 +88,14 @@
     flex-shrink: 0;
 
     &:disabled { opacity: 0.5; cursor: not-allowed; }
-    &:hover:not(:disabled) { background: var(--navy-dark); }
+    &:hover:not(:disabled) { opacity: 0.88; }
   }
 }
 
 .alert-success {
-  background: #f0fdf4;
-  color: #16a34a;
-  border: 1px solid #bbf7d0;
+  background: rgba(43, 122, 75, 0.1);
+  color: var(--green);
+  border: 1px solid rgba(43, 122, 75, 0.3);
   border-radius: 8px;
   padding: 0.6rem 1rem;
   font-size: 0.875rem;
@@ -176,7 +176,7 @@
 .source-bar-wrap {
   flex: 1;
   height: 7px;
-  background: #f3f4f6;
+  background: var(--surface);
   border-radius: 4px;
   overflow: hidden;
 }
@@ -203,7 +203,7 @@
 
 .source-tag {
   font-size: 0.75rem;
-  background: #f3f4f6;
+  background: var(--surface);
   color: var(--text-sub);
   padding: 2px 7px;
   border-radius: 4px;
