@@ -30,7 +30,7 @@ export class HowItWorksSectionComponent {
       number: 3,
       title: 'Callups fire on drops',
       description:
-        'Someone cancels? The next player in line gets the callup instantly, with a countdown to confirm before the spot moves on.',
+        'When someone drops, the next player in line gets the offer and has two hours to confirm. Late at night, the offer waits until morning and the clock pauses.',
     },
     {
       number: 4,

@@ -21,7 +21,12 @@
           </button>
           @if (item.open()) {
             <div class="faq__answer">
-              <p>{{ item.answer }}</p>
+              <p>
+                {{ item.answer }}
+                @if (item.link; as link) {
+                  <a [routerLink]="link.route" class="faq__answer-link">{{ link.text }}</a>
+                }
+              </p>
             </div>
           }
         </div>

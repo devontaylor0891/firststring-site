@@ -1,16 +1,19 @@
 import { Component, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { COMPANY } from '../../../shared/constants';
 
 interface FaqItem {
   question: string;
   answer: string;
+  /** Optional link shown at the end of the answer. */
+  link?: { text: string; route: string };
   open: ReturnType<typeof signal<boolean>>;
 }
 
 @Component({
   selector: 'app-pricing-faq',
   standalone: true,
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './pricing-faq.component.html',
   styleUrl: './pricing-faq.component.scss',
 })
@@ -27,7 +30,8 @@ export class PricingFaqComponent {
     {
       question: 'What sports does FirstString work for?',
       answer:
-        'Any adult rec sport where you manage a roster and fill a lineup: hockey, soccer, basketball, volleyball, baseball, and more. If you need a minimum number of players to run a game, FirstString is built for you.',
+        'Hockey, for now. FirstString is built for adult rec hockey teams. Expanding to other sports soon:',
+      link: { text: 'tell us which one you play.', route: '/contact' },
       open: signal(false),
     },
     {

@@ -9,7 +9,7 @@ Audit performed 2026-04-17.
 - [ ] **#1** Remove real Firebase API key from `src/environments/environment.ts` — load from env var at build time, never commit to git
 - [ ] **#2** Remove hardcoded admin email from both environment files (`environment.ts` line 12, `environment.prod.ts` line 11)
 - [ ] **#3** Move direct `addDoc()` Firestore write in `admin-signups.component.ts` (~line 78) into a service method with input validation
-- [ ] **#4** Move hardcoded Brevo form action URL out of `early-access-section.component.html` (~line 31) and into config
+- [x] **#4** Move hardcoded Brevo form action URL out of `early-access-section.component.html` (~line 31) and into config. Moot: the Brevo form was removed on 2026-12-16.
 - [ ] **#5** Replace `document.getElementById()` in nav, hero, early-access, and features components with Angular `@ViewChild`
 
 ---

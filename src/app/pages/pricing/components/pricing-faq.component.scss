@@ -111,6 +111,17 @@
       }
     }
   }
+
+  &__answer-link {
+    color: var(--navy);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+
+    &:hover {
+      color: var(--green);
+    }
+  }
 }
 
 @keyframes slideDown {

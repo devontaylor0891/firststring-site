@@ -24,14 +24,30 @@
     max-width: 480px;
   }
 
-  &__list-prompt {
-    font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.75);
+  &__contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
     margin-top: 48px;
     padding-top: 28px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     width: 100%;
     max-width: 540px;
+  }
+
+  &__contact-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--cream);
+  }
+
+  &__contact-text {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.75);
+    max-width: 460px;
+    margin-bottom: 8px;
   }
 
   &__share-prompt {

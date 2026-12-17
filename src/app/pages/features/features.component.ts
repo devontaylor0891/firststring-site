@@ -24,7 +24,7 @@ export class FeaturesComponent {
       title: 'Open spots fill themselves',
       label: 'Why FirstString exists',
       detail:
-        'When someone cancels, the callup chain fires instantly. The next player in line gets the offer, with a countdown to confirm. No answer? The spot moves to the next person automatically. Need to step in? One tap from the attendance screen and FirstString adjusts.',
+        'When someone drops, the next player in line gets the offer and has two hours to confirm. Late at night, the offer waits until morning and the clock pauses. No answer? The spot moves to the next person automatically. Need to step in? One tap from the attendance screen and FirstString adjusts.',
     },
     {
       id: 'feature-strings',
@@ -38,7 +38,7 @@ export class FeaturesComponent {
       title: 'See who\'s in before game day',
       label: 'Know before you go',
       detail:
-        'Every RSVP lands in your lineup view. You can see at a glance who\'s confirmed, who\'s out, and who still hasn\'t responded. Show up to the field knowing exactly what you\'re working with, not finding out when you get there.',
+        'Every RSVP lands in your lineup view. You can see at a glance who\'s confirmed, who\'s out, and who still hasn\'t responded. Show up to the rink knowing exactly what you\'re working with, not finding out when you get there.',
     },
     {
       id: 'feature-reminders',
