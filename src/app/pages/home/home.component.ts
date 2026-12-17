@@ -3,7 +3,6 @@ import { HeroSectionComponent } from './components/hero-section.component';
 import { ProblemSectionComponent } from './components/problem-section.component';
 import { HowItWorksSectionComponent } from './components/how-it-works-section.component';
 import { StringSystemSectionComponent } from './components/string-system-section.component';
-import { ComparisonSectionComponent } from './components/comparison-section.component';
 import { PullQuoteComponent } from './components/pull-quote.component';
 import { TestimonialsSectionComponent } from './components/testimonials-section.component';
 import { EarlyAccessSectionComponent } from './components/early-access-section.component';
@@ -16,7 +15,6 @@ import { EarlyAccessSectionComponent } from './components/early-access-section.c
     ProblemSectionComponent,
     HowItWorksSectionComponent,
     StringSystemSectionComponent,
-    ComparisonSectionComponent,
     PullQuoteComponent,
     TestimonialsSectionComponent,
     EarlyAccessSectionComponent,
