@@ -24,7 +24,7 @@ export class HowItWorksSectionComponent {
       number: 2,
       title: 'Windows open automatically',
       description:
-        'RSVP windows open by string tier: 1st stringers first, then 2nd, then 3rd. No overlap, no jumping the line.',
+        'RSVP windows open by string: 1st string first, then 2nd, then 3rd. Nobody gets in before their window opens.',
     },
     {
       number: 3,
